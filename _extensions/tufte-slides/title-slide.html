@@ -1,0 +1,15 @@
+<section id="title-slide">
+  <h1 class="title">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle">$subtitle$</p>
+$endif$
+$for(author)$
+  <p class="who">$author$</p>
+$endfor$
+$if(institute)$
+  <p class="who">$for(institute)$$institute$$sep$, $endfor$</p>
+$endif$
+$if(date)$
+  <p class="who">$date$</p>
+$endif$
+</section>

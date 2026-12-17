@@ -1,0 +1,130 @@
+---
+title: "Beyond the mean"
+subtitle: "What quantile regression says about Engel's data"
+author: "Domenico Vistocco"
+institute: "University of Naples Federico II"
+date: today
+date-format: "D MMMM YYYY"
+lang: en
+bibliography: references.bib
+format:
+  tufte-slides-typst: default
+  tufte-slides-revealjs: default
+---
+
+## Richer families spend more on food, but not all in the same way
+
+![](figures/en/scatter.svg){width=100%}
+
+Each point is a Belgian working-class family.[There are 235 of them. One, with an income of 4,958 francs, is outside the plot.]{.note}
+
+::: {.note}
+The points fan out: families with little income spend almost the same, families with more income differ a lot.
+
+*Data:* E. Engel, 1857.
+:::
+
+::: {.notes}
+Ernst Engel collected these data to study how income is divided among the needs of a family. The law that bears his name says that, as income grows, the share spent on food falls. Here we look at something else: how much families with the same income differ from one another.
+:::
+
+## At each level of income typical spending grows and the distribution widens
+
+::: {.wideblock}
+![](figures/en/multiples.svg){width=100%}
+:::
+
+The 235 families in five income groups, from the lowest to the highest. Each bar is 50 francs wide; the median is in red.
+
+::: {.note}
+The scale is the same in every panel: compare the shapes, not the labels.
+:::
+
+::: {.notes}
+These are five small charts with the same design, side by side. The eye learns to read the first one and then compares the others without effort.
+:::
+
+## One line describes the mean; five describe the families
+
+![](figures/en/lines.svg){width=100%}
+
+::: {.note}
+If the variability were the same at every income, the lines would be parallel.
+
+The line of the **mean** is flatter than that of the median: a few families with high income and low spending pull it down.
+:::
+
+::: {.notes}
+The least squares line has a slope of 0.49, the median line of 0.56. The difference looks small, but it matters: the mean is sensitive to extreme values, the median much less so.
+:::
+
+## The effect of income doubles from one end of the distribution to the other
+
+![](figures/en/slopes.svg){width=100%}
+
+::: {.note}
+One more franc of income is worth 34 cents of food for those who spend little relative to their income, 71 for those who spend a lot.
+
+The band is the 95% confidence interval, from the bootstrap.
+:::
+
+::: {.notes}
+Least squares gives a single number, 0.49, which describes well neither the thriftiest families nor those that spend the most.
+:::
+
+## Only the way of weighting errors changes
+
+The mean minimizes the sum of squared errors. The quantile of order $\tau$ minimizes a weighted sum of their absolute values [@koenker1978]. The same principle extends to the conditional mean and to conditional quantiles:
+
+$$\min_{\beta} \sum_{i=1}^{n} \rho_\tau\left(y_i - x_i^\top \beta\right), \qquad \rho_\tau(u) = u\,(\tau - I(u < 0))$$
+
+With $\tau$ = 0.5 errors above and below have the same weight, and the result is the conditional median. With $\tau$ = 0.9 a point above the line weighs nine times as much as one below: the line rises, until about 90% of the points lie below it.
+
+::: {.note}
+![The loss function for two quantiles](figures/en/loss.svg){width=100%}
+:::
+
+## In R it takes three lines
+
+```r
+library(quantreg)
+data(engel)
+rq(foodexp ~ income, tau = c(.05, .5, .95), data = engel)
+```
+
+The function `rq()` works like `lm()`: what is new is `tau`, the vector of quantiles to estimate.
+
+::: {.note}
+The package `quantreg` also contains Engel's data.
+:::
+
+## The numbers, for those who want to check them
+
+| Line               |  Intercept |    Slope | Standard error |
+|:-------------------|-----------:|---------:|---------------:|
+| 5th percentile     |      124.9 |    0.343 |          0.041 |
+| 25th percentile    |       95.5 |    0.474 |          0.034 |
+| Median             |       81.5 |    0.560 |          0.034 |
+| 75th percentile    |       62.4 |    0.644 |          0.032 |
+| 95th percentile    |       64.1 |    0.709 |          0.026 |
+| Least squares      |      147.5 |    0.485 |          0.050 |
+
+::: {.note}
+The standard error is that of the slope, estimated with the bootstrap.
+
+Only 10 families have more than 2,000 francs, and they weigh a lot. Two of them spend little on food: without them the slope at the 5th percentile rises from 0.34 to 0.42, while at the 95th it does not change.
+:::
+
+## The mean answers one question; is it the one we are asking?
+
+If we care about the typical family, the median is more robust. If we care about those that spend much less or much more than the others, we need the other quantiles.
+
+Income does not just shift spending on food: it changes its shape.
+
+::: {.note}
+*Further reading:* @davino2014; @furno2018.
+:::
+
+::: {.note}
+*Acknowledgements:* to Claude (Anthropic), for help in preparing these slides.
+:::

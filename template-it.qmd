@@ -1,0 +1,130 @@
+---
+title: "Oltre la media"
+subtitle: "Che cosa dice la regressione quantile sui dati di Engel"
+author: "Domenico Vistocco"
+institute: "Università degli Studi di Napoli Federico II"
+date: today
+date-format: "D MMMM YYYY"
+lang: it
+bibliography: references.bib
+format:
+  tufte-slides-typst: default
+  tufte-slides-revealjs: default
+---
+
+## Le famiglie più ricche spendono di più, ma non tutte allo stesso modo
+
+![](figures/it/scatter.svg){width=100%}
+
+Ogni punto è una famiglia operaia belga.[Sono 235. Una, con un reddito di 4.958 franchi, è fuori dal grafico.]{.note}
+
+::: {.note}
+I punti si aprono a ventaglio: tra chi guadagna poco la spesa è quasi la stessa, tra chi guadagna di più varia molto.
+
+*Dati:* E. Engel, 1857.
+:::
+
+::: {.notes}
+Ernst Engel raccolse questi dati per studiare come il reddito si divide tra i diversi bisogni di una famiglia. La regola che porta il suo nome dice che, al crescere del reddito, la quota spesa per il cibo diminuisce. Qui guardiamo un altro aspetto: quanto sono diverse tra loro le famiglie con lo stesso reddito.
+:::
+
+## A ogni livello di reddito, la spesa tipica cresce e la distribuzione si allarga
+
+::: {.wideblock}
+![](figures/it/multiples.svg){width=100%}
+:::
+
+Le 235 famiglie divise in cinque gruppi di reddito, dal più basso al più alto. Ogni barra è ampia 50 franchi; in rosso, la mediana.
+
+::: {.note}
+Stessa scala in tutti i riquadri: si confrontano le forme, non le etichette.
+:::
+
+::: {.notes}
+Sono cinque piccoli grafici uguali, uno accanto all'altro. L'occhio impara a leggere il primo e poi confronta gli altri senza fatica.
+:::
+
+## Una sola retta descrive la media; cinque descrivono le famiglie
+
+![](figures/it/lines.svg){width=100%}
+
+::: {.note}
+Se la variabilità fosse la stessa a ogni reddito, le rette sarebbero parallele.
+
+La retta della **media** è più piatta di quella della mediana: poche famiglie con reddito alto e spesa bassa la tirano verso il basso.
+:::
+
+::: {.notes}
+La retta dei minimi quadrati ha una pendenza di 0,49, quella mediana di 0,56. La differenza sembra piccola, ma non è un dettaglio: la media risente dei valori estremi, la mediana molto meno.
+:::
+
+## L'effetto del reddito raddoppia da un estremo all'altro della distribuzione
+
+![](figures/it/slopes.svg){width=100%}
+
+::: {.note}
+Un franco di reddito in più vale 34 centesimi di cibo per chi spende poco rispetto al proprio reddito, 71 per chi spende molto.
+
+La banda è l'intervallo di confidenza al 95%, ottenuto con il bootstrap.
+:::
+
+::: {.notes}
+I minimi quadrati danno un solo numero, 0,49, che non descrive bene né le famiglie più parsimoniose né quelle che spendono di più.
+:::
+
+## Cambia solo il modo di pesare gli errori
+
+La media rende minima la somma dei quadrati degli errori. Il quantile di ordine $\tau$ rende minima una somma pesata dei loro valori assoluti [@koenker1978]. Lo stesso principio si estende alla media condizionata e ai quantili condizionati:
+
+$$\min_{\beta} \sum_{i=1}^{n} \rho_\tau\left(y_i - x_i^\top \beta\right), \qquad \rho_\tau(u) = u\,(\tau - I(u < 0))$$
+
+Con $\tau$ = 0,5 gli errori in eccesso e in difetto pesano allo stesso modo, e si ottiene la mediana condizionata. Con $\tau$ = 0,9 un punto sopra la retta pesa nove volte più di uno sotto: la retta sale, fino a lasciare sotto di sé circa il 90% dei punti.
+
+::: {.note}
+![La funzione di perdita per due quantili](figures/it/loss.svg){width=100%}
+:::
+
+## In R bastano tre righe
+
+```r
+library(quantreg)
+data(engel)
+rq(foodexp ~ income, tau = c(.05, .5, .95), data = engel)
+```
+
+La funzione `rq()` si usa come `lm()`: la novità è `tau`, il vettore dei quantili da stimare.
+
+::: {.note}
+Il pacchetto `quantreg` contiene anche i dati di Engel.
+:::
+
+## I numeri, per chi vuole controllarli
+
+| Retta              | Intercetta | Pendenza | Errore standard |
+|:-------------------|-----------:|---------:|----------------:|
+| 5° percentile      |      124,9 |    0,343 |           0,041 |
+| 25° percentile     |       95,5 |    0,474 |           0,034 |
+| Mediana            |       81,5 |    0,560 |           0,034 |
+| 75° percentile     |       62,4 |    0,644 |           0,032 |
+| 95° percentile     |       64,1 |    0,709 |           0,026 |
+| Minimi quadrati    |      147,5 |    0,485 |           0,050 |
+
+::: {.note}
+L'errore standard è quello della pendenza, stimato con il bootstrap.
+
+Solo 10 famiglie superano i 2.000 franchi, e pesano molto. Due di loro spendono poco per il cibo: senza, la pendenza al 5° percentile sale da 0,34 a 0,42, mentre al 95° non cambia.
+:::
+
+## La media risponde a una domanda; conviene chiedersi se è la nostra
+
+Se interessa la famiglia tipica, la mediana è più robusta. Se interessano quelle che spendono molto meno o molto più delle altre, servono gli altri quantili.
+
+Il reddito non sposta soltanto la spesa per il cibo: ne cambia la forma.
+
+::: {.note}
+*Per approfondire:* @davino2014; @furno2018.
+:::
+
+::: {.note}
+*Ringraziamenti:* a Claude (Anthropic), per l'aiuto nella preparazione di queste slide.
+:::

@@ -1,0 +1,43 @@
+title: Tufte slides
+author: Domenico Vistocco
+version: 0.1.0
+quarto-required: ">=1.9.0"
+contributes:
+  formats:
+    common:
+      filters:
+        - path: tufte-slides.lua
+          at: pre-quarto
+      slide-level: 2
+      fig-width: 7.9
+      fig-height: 4.9
+    typst:
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+        - page.typ
+      font-paths: fonts
+      section-numbering: ""
+      syntax-highlighting: idiomatic
+      fig-align: left
+    revealjs:
+      theme: [default, tufte-slides.scss]
+      template-partials:
+        - title-slide.html
+      width: 1280
+      height: 720
+      margin: 0
+      center: false
+      center-title-slide: false
+      transition: none
+      background-transition: none
+      controls: false
+      progress: false
+      slide-number: c
+      menu: false
+      code-line-numbers: false
+      navigation-mode: linear
+      hash: true
+      auto-stretch: false
+      fig-align: left
+      html-math-method: mathjax

@@ -1,0 +1,68 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+$presentation-heading-font: "ET Book", Palatino, Georgia, serif;
+$body-bg: #fffff8;
+$body-color: #111111;
+$link-color: #111111;
+$presentation-font-size-root: 28px;
+$presentation-heading-color: #111111;
+$presentation-heading-font-weight: 400;
+
+/*-- scss:rules --*/
+// 1280 x 720: left 70 | text 760 | gap 45 | margin 335 | right 70
+:root { --ts-paper: #fffff8; --ts-note: 20px; }
+body.reveal-viewport, .reveal { background-color: var(--ts-paper) !important; }
+.reveal .slides { text-align: left; }
+.reveal .slides > section:not(.stack), .reveal .slides > section.stack > section {
+  padding: 48px 70px 0 !important; height: 720px; box-sizing: border-box; line-height: 1.36;
+}
+.reveal h2 {
+  font-size: 40px; font-style: italic; line-height: 1.16; letter-spacing: 0; text-transform: none;
+  margin: 0 0 30px; max-width: 1067px; text-wrap: balance;
+}
+.reveal p { margin: 0 0 0.62em; }
+.reveal .ts-row { display: grid; grid-template-columns: 760px 335px; column-gap: 45px; }
+.reveal .ts-margin { font-size: var(--ts-note); line-height: 1.36; color: #333; }
+.reveal .ts-margin p { margin-bottom: 0.8em; }
+.reveal .ts-margin p:has(> img), .reveal .ts-margin figure { margin-bottom: 0.3em; }
+.reveal .wide { width: 1140px; }
+.reveal img { margin: 0 !important; max-width: 100%; max-height: none; display: block; }
+.reveal figure { margin: 0; }
+.reveal figcaption { font-size: var(--ts-note); margin: 4px 0 0; text-align: left; color: #333; }
+.reveal sup { font-size: 0.62em; line-height: 0; vertical-align: 0.5em; }
+.reveal strong { font-weight: bold; }
+.reveal a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.reveal ul, .reveal ol { margin: 0 0 0.6em 1em; display: block; }
+.reveal ul { list-style: none; margin-left: 0; }
+.reveal ul > li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 0.4em; }
+.reveal ul > li::before { content: "–"; display: inline-block; width: 1.1em; text-indent: 0; }
+.reveal table { font-size: 25px; margin: 4px 0 18px; width: auto; border-collapse: collapse;
+  border-top: 1.4px solid #111; border-bottom: 1.4px solid #111; }
+.reveal table th { font-weight: normal; font-style: italic; border-bottom: 0.7px solid #111; padding: 5px 34px 5px 0; }
+.reveal table td { border: none !important; padding: 5px 34px 5px 0; }
+.reveal table tr { background: none !important; border: none; }
+.reveal blockquote { border: none; background: none; box-shadow: none; width: auto; margin: 0 0 0.6em; padding: 0; font-style: italic; font-size: 32px; color: inherit; }
+.reveal pre { width: auto; margin: 0 0 18px; box-shadow: none; }
+.reveal pre code, .reveal code { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 19px; line-height: 1.45; }
+.reveal div.sourceCode { border: none; background: none; margin: 0 0 18px; }
+.reveal pre.sourceCode code { background: none; padding: 0; }
+.reveal :not(pre) > code { background: none; padding: 0; color: inherit; font-size: 0.8em; }
+.reveal .wide img { width: 100%; }
+.reveal .slide-number { font-family: "ET Book", serif; font-size: 17px; color: #777; background: none; right: 70px; bottom: 22px; }
+.reveal .footer, .reveal .slide-logo { display: none; }
+// section slide
+.reveal section.title-slide.level1 h1 { font-size: 56px; font-style: italic; text-align: left; margin-top: 210px; }
+// title slide
+.reveal #title-slide { text-align: left; }
+.reveal #title-slide h1 { font-size: 72px; font-style: italic; font-weight: 400; line-height: 1.06; letter-spacing: 0; text-align: left; margin: 150px 0 14px; max-width: 1000px; }
+.reveal #title-slide .subtitle { font-size: 34px; margin: 0 0 70px; max-width: 900px; line-height: 1.25; }
+.reveal #title-slide h1 + .who { margin-top: 70px; }
+.reveal #title-slide .who { font-size: 25px; margin-bottom: 0; line-height: 1.45; color: #333; }
+.reveal .slide-number, .reveal .slide-number a { text-decoration: none; color: #777 !important; }
+.reveal.reveal .slide-number { right: 70px !important; bottom: 22px !important; left: auto; padding: 0; font-size: 17px !important; }
+.reveal:has(#title-slide.present) .slide-number { visibility: hidden; }
+.reveal table th:last-child, .reveal table td:last-child { padding-right: 0; }
+.reveal.reveal .ts-margin figcaption, .reveal.reveal .ts-margin figcaption p { font-size: var(--ts-note) !important; color: #333; line-height: 1.36; }
+.reveal.reveal pre.sourceCode, .reveal.reveal pre.sourceCode code { font-size: 19px; line-height: 1.45; max-height: none; }
+.reveal.reveal pre, .reveal.reveal pre code, .reveal.reveal div.sourceCode { background: transparent; border: none; white-space: pre-wrap; }
+.reveal .reference-list, .reveal .csl-bib-body, .reveal .csl-entry { font-size: 25px; margin: 0 0 0.5em; padding: 0; text-indent: 0; line-height: 1.36; }
